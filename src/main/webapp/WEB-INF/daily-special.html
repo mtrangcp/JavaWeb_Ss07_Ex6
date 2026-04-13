@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cập Nhật Món Ngon Mỗi Ngày</title>
+</head>
+<body>
+<h2>Thêm Món Đặc Biệt</h2>
+
+<div th:if="${errorMsg}" style="color: red; margin-bottom: 15px;">
+    <p th:text="${errorMsg}"></p>
+</div>
+
+<form th:action="@{/daily/save}" th:object="${dailyDish}" method="post" enctype="multipart/form-data">
+
+    <div>
+        <label>Tên món:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+
+    <div>
+        <label>Danh mục:</label>
+        <select th:field="*{category}" required>
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="cat : ${categoryList}" th:value="${cat}" th:text="${cat}"></option>
+        </select>
+    </div>
+
+    <div>
+        <label>Ảnh Banner:</label>
+        <input type="file" name="bannerFile" accept="image/*" />
+    </div>
+
+    <button type="submit">Lưu Món</button>
+</form>
+</body>
+</html>
